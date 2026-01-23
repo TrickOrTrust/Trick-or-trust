@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Trick or Trust</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trick or Trust</title>
+  <link href="https://fonts.cdnfonts.com/css/adigaina-toybox" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loadingScreen">
+  <div id="loadingTitle">
+    <div class="trick">Trick</div>
+    <div class="or">or</div>
+    <div class="trust">Trust</div>
+  </div>
+
+  <p>Loading... <span id="loadingPercent">0%</span></p>
+  <div id="loadingBar">
+    <div id="loadingProgress"></div>
+  </div>
+</div>
+
+<div id="gameContainer" style="display:none;">
+
+  <div id="topBar">
+    <span id="aiName"></span>
+    <span id="coins">Coins: €0</span>
+    <button id="shopBtn">Shop</button>
+  </div>
+
+  <div id="game">
+    <h2>Money Pot</h2>
+    <h1>€<span id="pot">0</span></h1>
+
+    <div id="choices">
+      <button id="splitBtn">Split</button>
+      <button id="stealBtn">Steal</button>
+      <button id="getNowBtn" class="locked">🔒 Get it now</button>
+    </div>
+
+    <p id="status"></p>
+
+    <div id="chat">
+      <div id="chatBox"></div>
+      <div class="chatInputRow">
+        <input id="chatInput" placeholder="Say something risky...">
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+
+    <!-- VERPLAATST -->
+    <button id="newRoundBtn">New Round</button>
+  </div>
+
+  <!-- SHOP -->
+  <div id="shop" class="hidden">
+    <h2 class="shopTitle">SHOP</h2>
+
+    <h3>Upgrades</h3>
+    <button id="buyGetNow">🧡 Get it now (750)</button>
+    <button id="buyLuck">🍀 Extra Luck x2 (1200)</button>
+
+    <h3>Backgrounds</h3>
+    <button data-bg="red">Red (600)</button>
+    <button data-bg="orange">Orange (600)</button>
+    <button data-bg="yellow">Yellow (600)</button>
+    <button data-bg="green">Green (600)</button>
+    <button data-bg="blue">Blue (600)</button>
+    <button data-bg="purple">Purple (600)</button>
+    <button data-bg="pink">Pink (600)</button>
+    <button data-bg="gold">Gold (1500)</button>
+    <button data-bg="silver">Silver (1200)</button>
+    <button data-bg="rainbow">🌈 Rainbow (2500)</button>
+
+    <button id="closeShop">Close</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
