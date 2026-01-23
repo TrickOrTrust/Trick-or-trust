@@ -9,6 +9,7 @@ const coinsEl = document.getElementById("coins");
 const statusEl = document.getElementById("status");
 const chatBox = document.getElementById("chatBox");
 const chatInput = document.getElementById("chatInput");
+const stolenEl = document.getElementById("aiStolen");
 
 const splitBtn = document.getElementById("splitBtn");
 const stealBtn = document.getElementById("stealBtn");
@@ -37,10 +38,11 @@ let aiChoice = null;
 let phase = "idle";
 let extraLuck = false;
 let getNowUnlocked = false;
+let aiCoins = 0; // Hoeveel de AI gestolen heeft
 
 /* ===== AI ===== */
-const aiNames = ["Alex", "Sam", "Jordan", "Morgan"];
-const aiNameValue = aiNames[Math.floor(Math.random() * aiNames.length)];
+let aiNames = ["Alex", "Sam", "Jordan", "Morgan"];
+let aiNameValue = aiNames[Math.floor(Math.random() * aiNames.length)];
 document.getElementById("aiName").textContent = `AI: ${aiNameValue}`;
 
 /* ===== GAME FLOW ===== */
@@ -54,7 +56,7 @@ function newRound() {
   splitBtn.disabled = false;
   stealBtn.disabled = false;
 
-  // AI kiest ÉÉN keer per ronde (volledig willekeurig)
+  // AI kiest willekeurig
   aiChoice = Math.random() < 0.5 ? "split" : "steal";
 
   updateGetNow();
@@ -74,7 +76,7 @@ function choose(choice) {
 
   statusEl.textContent = "AI is thinking...";
 
-  // 🔥 AI REAGEERT NA 3 SECONDEN
+  // AI reageert na 3 seconden
   setTimeout(() => {
     reveal(choice);
   }, 3000);
@@ -87,6 +89,10 @@ function reveal(playerChoice) {
   let gain = 0;
   if (playerChoice === "split" && aiChoice === "split") gain = pot / 2;
   if (playerChoice === "steal" && aiChoice === "split") gain = pot;
+  if (playerChoice === "split" && aiChoice === "steal") {
+    aiCoins += pot;
+    stolenEl.textContent = `AI Coins Stolen: €${aiCoins}`;
+  }
 
   coins += gain;
   coinsEl.textContent = `Coins: €${coins}`;
@@ -104,8 +110,7 @@ function reveal(playerChoice) {
 
   statusEl.textContent = resultText;
 
-  // 💬 AI CHATREACTIE
-  addChat("AI", aiChoice === "split"
+  addChat(aiNameValue, aiChoice === "split"
     ? "I decided to play fair."
     : "I chose to steal."
   );
@@ -122,7 +127,7 @@ getNowBtn.onclick = () => {
   coinsEl.textContent = `Coins: €${coins}`;
   statusEl.textContent = "You took the money instantly.";
 
-  addChat("AI", "That was a bold move.");
+  addChat(aiNameValue, "That was a bold move.");
 
   getNowUnlocked = false;
   updateGetNow();
@@ -136,11 +141,9 @@ function updateGetNow() {
   );
 }
 
-/* ===== POT SYSTEM (2x LUCK ECHT 2x KANS) ===== */
+/* ===== POT SYSTEM ===== */
 function generatePot() {
   let roll = Math.random();
-
-  // 🔥 ECHTE 2x LUCK → kansen verdubbelen
   if (extraLuck) roll = roll / 2;
 
   if (roll < 0.60) return rand(100, 800);
@@ -166,7 +169,7 @@ function sendMessage() {
 
   // AI antwoord na 3 seconden
   setTimeout(() => {
-    addChat("AI", randomAIResponse());
+    addChat(aiNameValue, randomAIResponse());
   }, 3000);
 }
 
@@ -192,6 +195,7 @@ function addChat(sender, text) {
 shopBtn.onclick = () => shop.classList.toggle("hidden");
 closeShop.onclick = () => shop.classList.toggle("hidden");
 
+// Extra upgrades
 buyLuck.onclick = () => {
   if (coins < 1200) return alert("Not enough coins");
   coins -= 1200;
@@ -207,6 +211,18 @@ buyGetNow.onclick = () => {
   updateGetNow();
 };
 
+// AI naam kopen voor 100 coins
+document.getElementById("buyAIName").onclick = () => {
+  if (coins < 100) return alert("Not enough coins");
+  const newName = prompt("Enter AI name:");
+  if (!newName) return;
+  coins -= 100;
+  aiNameValue = newName;
+  document.getElementById("aiName").textContent = `AI: ${aiNameValue}`;
+  coinsEl.textContent = `Coins: €${coins}`;
+};
+
+// Achtergronden kopen
 document.querySelectorAll("[data-bg]").forEach(btn => {
   btn.onclick = () => {
     let cost = 600;
